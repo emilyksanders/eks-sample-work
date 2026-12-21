@@ -1,0 +1,59 @@
+Set Up GitHub SSH
+
+This setup creates an Ed25519 key, configures SSH for GitHub, and enables passwordless Git authentication.
+
+1. Create the key
+
+ssh-keygen -t ed25519 -C "your-email@example.com" -f ~/.ssh/github_ed25519
+
+Use a passphrase for the private key. If the key already exists, do not overwrite it; choose another filename or reuse the existing key.
+
+2. Configure SSH
+
+Set private-key permissions:
+
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/github_ed25519
+chmod 644 ~/.ssh/github_ed25519.pub
+
+Add this entry to ~/.ssh/config:
+
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/github_ed25519
+  IdentitiesOnly yes
+
+Set the config permissions:
+
+chmod 600 ~/.ssh/config
+
+3. Add the key to GitHub
+
+Copy the public key:
+
+cat ~/.ssh/github_ed25519.pub
+
+Then:
+
+1. Open Settings > SSH and GPG keys > New SSH key.
+2. Choose Authentication Key as the key type.
+3. Paste the complete public key.
+
+Using the GitHub CLI:
+
+gh auth login
+gh ssh-key add ~/.ssh/github_ed25519.pub --title "$(hostname)"
+
+4. Verify the setup
+
+ssh -T git@github.com
+
+A successful authentication prints:
+
+Hi USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
+
+Switch an existing repository from HTTPS to SSH:
+
+git remote set-url origin git@github.com:OWNER/REPOSITORY.git
+git remote -v

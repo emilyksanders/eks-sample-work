@@ -1,0 +1,15 @@
+Create complete, clear instructions for setting up passwordless GitHub SSH authentication.
+
+Use an Ed25519 SSH key. The instructions must cover:
+
+1. Creating the private and public key files.
+2. Configuring ~/.ssh/config for github.com, including the key path and an explicit IdentityFile.
+3. Setting secure permissions on ~/.ssh, the private key, public key, and SSH config file.
+4. Adding the public key to GitHub as an authentication key.
+5. Verifying the setup with ssh -T git@github.com.
+6. Changing an existing Git repository from an HTTPS remote to SSH.
+7. Using the GitHub CLI as an optional alternative for adding the key.
+
+Do not assume the existing key or configuration is correct; explicitly explain that an existing key should not be overwritten without confirmation and that a separate key filename may be used.
+
+Deliver the result as a plain text file named how_to_setup_ssh.txt. Do not use Markdown formatting or include a history of prior changes.
