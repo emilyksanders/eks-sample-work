@@ -9,7 +9,21 @@ Use an Ed25519 SSH key. The instructions must cover:
 5. Verifying the setup with ssh -T git@github.com.
 6. Changing an existing Git repository from an HTTPS remote to SSH.
 7. Using the GitHub CLI as an optional alternative for adding the key.
+8. Explaining every ssh-keygen option used:
+   - -t ed25519
+   - -C "your-email@example.com"
+   - -f ~/.ssh/github_ed25519
+9. Explaining every option in the ~/.ssh/config entry:
+   - Host
+   - HostName
+   - User
+   - IdentityFile
+   - IdentitiesOnly
 
 Do not assume the existing key or configuration is correct; explicitly explain that an existing key should not be overwritten without confirmation and that a separate key filename may be used.
+
+Explain that ssh-keygen prompts the user to enter and confirm a passphrase. Clarify that the passphrase protects the private key, is not sent to GitHub, and may be cached by an SSH agent for later Git operations. Note that an empty passphrase creates an unencrypted private key and is less secure.
+
+Wrap the plain text document to a maximum of 100 characters per line. Do not use Markdown formatting.
 
 Deliver the result as a plain text file named how_to_setup_ssh.txt. Do not use Markdown formatting or include a history of prior changes.

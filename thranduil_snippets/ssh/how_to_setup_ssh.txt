@@ -1,12 +1,31 @@
 Set Up GitHub SSH
 
-This setup creates an Ed25519 key, configures SSH for GitHub, and enables passwordless Git authentication.
+This setup creates an Ed25519 key, configures SSH for GitHub, and enables passwordless Git
+authentication.
 
 1. Create the key
 
 ssh-keygen -t ed25519 -C "your-email@example.com" -f ~/.ssh/github_ed25519
 
-Use a passphrase for the private key. If the key already exists, do not overwrite it; choose another filename or reuse the existing key.
+Options:
+- t ed25519 selects the Ed25519 signing/key algorithm. It provides a modern, compact key with strong
+  security.
+- C "your-email@example.com" adds a comment to the public key, normally the GitHub account email.
+  This comment helps identify the key and does not control authentication.
+- f ~/.ssh/github_ed25519 sets the private-key filename and creates a matching public key at
+  ~/.ssh/github_ed25519.pub.
+
+When ssh-keygen asks "Enter passphrase," enter a strong passphrase that you can remember or store in
+a password manager. Confirm it when ssh-keygen asks "Enter same passphrase again." A passphrase
+protects the private key if it is copied or stolen; it does not send or store the passphrase on
+GitHub.
+
+An SSH agent can cache the passphrase so that later Git operations do not ask for it repeatedly.
+Without an SSH agent, you may need to enter the key passphrase when the key is first used in a
+session. Pressing Enter instead of supplying a passphrase creates an unencrypted private key and is
+less secure.
+
+If the key already exists, do not overwrite it; choose another filename or reuse the existing key.
 
 2. Configure SSH
 
@@ -23,6 +42,16 @@ Host github.com
   User git
   IdentityFile ~/.ssh/github_ed25519
   IdentitiesOnly yes
+
+Config option explanations:
+- Host github.com applies this section when the command or Git uses the host alias github.com.
+- HostName github.com specifies the actual server name to connect to. It is also useful to keep
+  GitHub separate from other hosts.
+- User git tells SSH to authenticate as GitHub's Git user rather than a local Linux or GitHub
+  username.
+- IdentityFile ~/.ssh/github_ed25519 specifies the private key SSH should use for this host.
+- IdentitiesOnly yes prevents SSH from offering other keys from the agent or default key locations.
+  This makes key selection predictable and avoids "too many authentication failures" errors.
 
 Set the config permissions:
 
