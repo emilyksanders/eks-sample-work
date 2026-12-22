@@ -3,6 +3,8 @@ for setting up Windows Subsystem for Linux 2 (WSL 2).
 
 The document must cover:
 
+* Enabling WSL-related Windows features through the Windows 11 UI, assuming hardware virtualization
+  is already enabled in firmware
 * Enabling WSL 2
 * Installing Ubuntu 24.04
 * Creating a WSL user with the example username emily and setting a Linux password

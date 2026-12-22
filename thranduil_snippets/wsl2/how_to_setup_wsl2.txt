@@ -6,6 +6,22 @@ the Ubuntu terminal.
 
 1. ENABLE WSL 2
 
+These instructions assume hardware virtualization is already enabled in the computer's firmware.
+
+Enable the Windows virtualization features through the Windows 11 user interface:
+
+1. Press Start and search for Turn Windows features on or off.
+2. Open the Turn Windows features on or off control panel applet.
+3. Enable Virtual Machine Platform.
+4. Enable Windows Subsystem for Linux.
+5. Select OK.
+6. Restart Windows when prompted.
+
+You can also enable the same features from PowerShell as Administrator:
+
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
+Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
+
 Open PowerShell as Administrator and run:
 
 wsl --install --no-distribution
