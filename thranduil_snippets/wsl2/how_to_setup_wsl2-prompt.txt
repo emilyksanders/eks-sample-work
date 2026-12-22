@@ -1,0 +1,14 @@
+Create a plain text document named how_to_setup_wsl2.txt containing complete, clear instructions
+for setting up Windows Subsystem for Linux 2 (WSL 2).
+
+The document must cover:
+
+* Enabling WSL 2
+* Installing Ubuntu 24.04
+* Creating a WSL user with the example username emily and setting a Linux password
+* Creating symbolic links from Ubuntu to Windows folders
+* Updating Ubuntu with apt
+* Configuring Windows Terminal to open an Ubuntu 24.04 session
+
+Wrap the text at 100 characters per line. Do not create or keep a Markdown file.
+

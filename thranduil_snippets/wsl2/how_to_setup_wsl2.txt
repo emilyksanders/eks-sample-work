@@ -1,0 +1,172 @@
+Set up WSL 2 with Ubuntu 24.04
+
+These instructions configure WSL 2 on Windows 10 or Windows 11 and install Ubuntu 24.04.
+Commands labeled WINDOWS run in PowerShell or Command Prompt. Commands labeled UBUNTU run in
+the Ubuntu terminal.
+
+1. ENABLE WSL 2
+
+Open PowerShell as Administrator and run:
+
+wsl --install --no-distribution
+
+Restart Windows when prompted. If wsl --install --no-distribution is unavailable, use the legacy
+setup command instead:
+
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+Restart Windows, open PowerShell as Administrator again, and run:
+
+wsl --update
+wsl --set-default-version 2
+
+Verify that WSL is available and that WSL 2 is selected:
+
+wsl --status
+wsl --version
+
+2. INSTALL UBUNTU 24.04
+
+In PowerShell as Administrator, run:
+
+wsl --install -d Ubuntu-24.04
+
+If a restart is required, restart Windows and run wsl --install -d Ubuntu-24.04 again. The first
+launch opens Ubuntu and begins the distribution setup.
+
+List the available and installed distributions if needed:
+
+wsl --list --online
+wsl --list --verbose
+
+The Ubuntu distribution should show version 2 in the final column. To convert it if necessary:
+
+wsl --set-version Ubuntu-24.04 2
+wsl --set-default Ubuntu-24.04
+
+3. CREATE THE UBUNTU USER
+
+At the first Ubuntu prompt, enter a Linux username. Choose a username containing lowercase letters,
+digits, underscores, or hyphens; for example:
+
+Enter new UNIX username: emily
+
+Enter and confirm a Linux password. The characters will not appear while typing. This password is
+used for Linux commands run with sudo and is separate from the Windows password.
+
+If Ubuntu was already opened without creating a user, create or reset a user from PowerShell:
+
+wsl -d Ubuntu-24.04 -u root
+
+Then, in Ubuntu:
+
+adduser emily
+usermod -aG sudo emily
+
+Back in PowerShell, set the distribution to start with that user:
+
+ubuntu2404.exe config --default-user emily
+
+If ubuntu2404.exe is not in PATH, open Ubuntu from the Start menu once after adding the user, or set
+the default user from Ubuntu by running:
+
+wsl --manage Ubuntu-24.04 --set-default-user emily
+
+To change the Linux password after setup:
+
+passwd
+
+4. UPDATE UBUNTU
+
+Open Ubuntu and run:
+
+sudo apt update
+sudo apt full-upgrade -y
+sudo apt autoremove -y
+sudo apt clean
+
+Restart the distribution after a kernel or system-library update:
+
+wsl --shutdown
+
+Then start Ubuntu again.
+
+5. SET UP SYMBOLIC LINKS TO WINDOWS FOLDERS
+
+WSL automatically mounts fixed Windows drives under /mnt. For example, C:\Users\emily is available
+as /mnt/c/Users/emily.
+
+Create a Linux directory for links and add links to the Windows folders you use:
+
+mkdir -p "$HOME/windows"
+ln -s "/mnt/c/Users/emily/Documents" "$HOME/windows/Documents"
+ln -s "/mnt/c/Users/emily/Downloads" "$HOME/windows/Downloads"
+ln -s "/mnt/c/Users/emily/Desktop" "$HOME/windows/Desktop"
+ln -s "/mnt/c/Users/emily" "$HOME/windows/Profile"
+
+Replace emily with the Windows account name. Verify that the Windows username used by WSL is
+correct:
+
+ls "/mnt/c/Users"
+
+To check a link:
+
+ls -l "$HOME/windows"
+cd "$HOME/windows/Documents"
+
+For a project already on Windows, prefer one of these paths:
+
+C:\Users\emily\source\project
+
+cd "/mnt/c/Users/emily/source/project"
+
+Using Windows paths through /mnt/c is convenient for sharing files between Windows and Ubuntu. For
+Linux-heavy builds, keep the source files in the Ubuntu filesystem, such as $HOME/source/project,
+because /mnt/c may have higher I/O overhead.
+
+To remove a bad link, use rm without -r:
+
+rm "$HOME/windows/Documents"
+
+6. OPEN UBUNTU IN WINDOWS TERMINAL
+
+Install or update Windows Terminal from the Microsoft Store or run:
+
+winget install --exact --id Microsoft.WindowsTerminal
+
+Close and reopen Windows Terminal. Ubuntu 24.04 should appear as a profile automatically. Open the
+profile dropdown and select Ubuntu-24.04.
+
+If no Ubuntu profile appears:
+
+1. Open Windows Terminal Settings.
+2. Select Add a new profile.
+3. Choose Command line and enter:
+
+   wsl.exe -d Ubuntu-24.04
+
+4. Set the name to Ubuntu 24.04.
+5. Optionally set the starting directory to:
+
+   ~
+
+6. Select Save.
+
+Ubuntu can also be started in Windows Terminal directly by running:
+
+wsl.exe -d Ubuntu-24.04
+
+7. CONFIRM THE SETUP
+
+In Ubuntu, verify the distribution, account, and links:
+
+cat /etc/os-release
+whoami
+pwd
+ls -l "$HOME/windows"
+
+In PowerShell, verify WSL and the distribution status:
+
+wsl --list --verbose
+wsl -d Ubuntu-24.04 -- uname -a
